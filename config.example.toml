@@ -1,0 +1,34 @@
+# Short demo schedule so a simulated run finishes in seconds.
+# The 2016 prototype's defaults were: cycles = 200, spectra_per_cycle = 60,
+# interval_s = 60, cycle_interval_s = 300 (one full pass across the crystal per hour).
+# The published study's typical run was 60 cycles over about 60 hours.
+
+[run]
+mode = "simulated"          # "simulated" or "hardware"
+run_dir = "runs/demo"
+sample_name = "bio"         # goes into the OMNIC spectrum label
+base_name = "bio_"          # prefix for every output file
+
+[schedule]
+cycles = 2
+spectra_per_cycle = 3
+interval_s = 2              # seconds between spectra within a cycle
+cycle_interval_s = 5        # extra seconds before the next cycle starts
+settle_s = 0                # explicit pause after each spectrum (the original only printed one)
+max_consecutive_failures = 3
+
+[stepper]
+port = "COM9"
+baudrate = 9600
+
+[spectrometer]
+dde_service = "OMNIC"
+dde_topic = "SPECTRA"
+
+[camera]
+device_name = "Camera"
+device_type = "IDS_uEye"
+device_label = "IDS uEye"
+pixel_type = "8bit mono"
+exposure_ms = "300"
+gain = "0"
