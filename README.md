@@ -1,7 +1,5 @@
 # Multi-instrument data acquisition
 
-![tests](https://github.com/mpousti/multi-instrument-acquisition/actions/workflows/tests.yml/badge.svg)
-
 Synchronised acquisition of FTIR spectra, camera frames and stepper-motor positions on a fixed schedule.
 
 This is a modernised version of an early Python prototype I wrote during my PhD (2016) to control the linear-scanning ATR-FTIR system described in the paper below. The original drove a stepper motor over serial, a Thermo OMNIC FTIR spectrometer over DDE, and an IDS uEye camera through Micro-Manager, for 200 cycles of 60 spectra. It worked, but it was unrunnable outside that one machine and one failed call ended a multi-hour run.
@@ -116,7 +114,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-The tests cover call ordering, absolute timing without drift, single-failure isolation, the consecutive-failure abort, and overrun handling. They use fake instruments and a fake clock, so the full schedule runs in milliseconds. GitHub Actions runs them on Python 3.11, 3.12 and 3.13 for every push and pull request.
+The tests cover call ordering, absolute timing without drift, single-failure isolation, the consecutive-failure abort, and overrun handling. They use fake instruments and a fake clock, so the full schedule runs in milliseconds.
 
 ## Limitations
 
