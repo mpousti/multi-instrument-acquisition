@@ -1,0 +1,8 @@
+# Simulated runs (no hardware needed)
+numpy
+Pillow
+
+# Hardware mode only
+# pyserial
+# MMCorePy            -- ships with Micro-Manager, not on PyPI
+# commDDE, commOmnic  -- lab-internal DDE helpers, not published
